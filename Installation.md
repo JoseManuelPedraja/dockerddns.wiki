@@ -1,7 +1,5 @@
 # Installation
 
-> **[Ver en Español](#español)**
-
 ---
 
 ## Docker Run
@@ -11,6 +9,7 @@ docker run -d \
   --name ddns-panel \
   -p 3000:3000 \
   -v ddns-data:/app/data \
+  -e DDNS_SESSION_SECRET=$(openssl rand -hex 32) \
   ghcr.io/josemanuelpedraja/dockerddns:latest
 ```
 
@@ -180,71 +179,3 @@ docker update --restart unless-stopped ddns-panel
 | **CPU** | ~0.04% |
 | **RAM** | ~37 MB |
 | **Disk** | ~180 MB (image) |
-
----
-
-## Español
-
-# Instalación
-
-## Docker Run
-
-```bash
-docker run -d \
-  --name ddns-panel \
-  -p 3000:3000 \
-  -v ddns-data:/app/data \
-  ghcr.io/josemanuelpedraja/dockerddns:latest
-```
-
-Abre `http://tu-ip:3000` y completa el asistente de configuración.
-
-## Docker Compose
-
-```bash
-curl -O https://raw.githubusercontent.com/JoseManuelPedraja/dockerddns/main/docker-compose.yml
-docker compose up -d
-```
-
-## Despliegue en OpenWrt
-
-DockerDDNS funciona perfectamente en dispositivos OpenWrt con soporte Docker (Dockerman), como NanoPi R5C, NanoPi R6S y routers ARM64 similares.
-
-### Opción 1: Modo host (recomendado)
-
-```bash
-docker run -d \
-  --name ddns-panel \
-  --network host \
-  -v /opt/ddns-data:/app/data \
-  ghcr.io/josemanuelpedraja/dockerddns:latest
-```
-
-### Opción 2: Modo bridge con DNS explícito
-
-```bash
-docker run -d \
-  --name ddns-panel \
-  --dns 8.8.8.8 \
-  --dns 1.1.1.1 \
-  -p 3000:3000 \
-  -v /opt/ddns-data:/app/data \
-  ghcr.io/josemanuelpedraja/dockerddns:latest
-```
-
-### Permisos de archivos
-
-El contenedor se ejecuta como usuario no-root (`ddns`, UID 1001):
-
-```bash
-mkdir -p /opt/ddns-data
-chown -R 1001:1001 /opt/ddns-data
-```
-
-### Consumo de recursos
-
-| Recurso | Consumo |
-|---|---|
-| **CPU** | ~0.04% |
-| **RAM** | ~37 MB |
-| **Disco** | ~180 MB (imagen) |

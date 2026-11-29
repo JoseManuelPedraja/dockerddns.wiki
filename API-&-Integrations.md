@@ -1,7 +1,5 @@
 # API & Integrations
 
-> **[Ver en Español](#español)**
-
 ---
 
 ## REST API
@@ -13,7 +11,7 @@ All endpoints require authentication — either a session cookie (web UI) or a B
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
 | `GET` | `/health` | No | Health check — returns `{ status, uptime, db }` |
-| `GET` | `/metrics` | No | Prometheus metrics (text format) |
+| `GET` | `/metrics` | Optional | Prometheus metrics (requires `DDNS_METRICS_TOKEN` if set) |
 | `GET` | `/api/status` | Yes | Full dashboard status (providers, domains, IPs, version, update info) |
 | `GET` | `/api/public/status` | No | Public status page data (must be enabled in Settings) |
 
@@ -38,7 +36,7 @@ All endpoints require authentication — either a session cookie (web UI) or a B
 | `PUT` | `/api/domains/:id` | Update a domain (enable/disable, tags, record type) |
 | `DELETE` | `/api/domains/:id` | Delete a domain |
 | `POST` | `/api/domains/:id/update` | Force update a single domain |
-| `GET` | `/api/domains/:id/propagation` | Check DNS propagation via DoH |
+| `GET` | `/api/domains/:id/propagation` | Get domain info for DNS propagation check |
 | `GET` | `/api/domains/:id/ssl` | Check SSL certificate expiry |
 
 ### Notifications, Settings & Tokens
@@ -60,7 +58,7 @@ All endpoints require authentication — either a session cookie (web UI) or a B
 
 ## Prometheus Metrics
 
-The `/metrics` endpoint exposes metrics in Prometheus text format, without authentication:
+The `/metrics` endpoint exposes metrics in OpenMetrics text format:
 
 ```
 ddns_providers_total 3
@@ -77,15 +75,26 @@ ddns_ip_changes_total 23
 ddns_domain_last_updated{domain="home.example.com"} 1732876800000
 ```
 
-### Prometheus Configuration
+### Securing Metrics
+
+Set `DDNS_METRICS_TOKEN` to require Bearer authentication:
 
 ```yaml
+# docker-compose.yml
+environment:
+  - DDNS_METRICS_TOKEN=your-secret-token
+
+# prometheus.yml
 scrape_configs:
   - job_name: 'ddns'
     scrape_interval: 60s
+    authorization:
+      credentials: 'your-secret-token'
     static_configs:
       - targets: ['ddns:3000']
 ```
+
+Without `DDNS_METRICS_TOKEN`, the endpoint is open (useful for internal networks).
 
 ## Home Assistant Integration
 
@@ -104,82 +113,4 @@ rest:
         value_template: "{{ value_json.ok_domains }}"
       - name: "DDNS Errors"
         value_template: "{{ value_json.error_domains }}"
-```
-
----
-
-## Español
-
-# API e Integraciones
-
-## API REST
-
-Todos los endpoints requieren autenticación — cookie de sesión (web UI) o Bearer token (ver [Seguridad → Tokens de API](Security#tokens-de-api)).
-
-### Estado y Salud
-
-| Método | Endpoint | Auth | Descripción |
-|--------|----------|------|-------------|
-| `GET` | `/health` | No | Health check — devuelve `{ status, uptime, db }` |
-| `GET` | `/metrics` | No | Métricas Prometheus (formato texto) |
-| `GET` | `/api/status` | Sí | Estado completo del dashboard |
-| `GET` | `/api/public/status` | No | Datos de la página de estado pública (debe estar activada) |
-
-### Proveedores
-
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| `GET` | `/api/providers` | Listar proveedores configurados |
-| `POST` | `/api/providers` | Añadir proveedor |
-| `PUT` | `/api/providers/:id` | Actualizar proveedor |
-| `DELETE` | `/api/providers/:id` | Eliminar proveedor |
-| `POST` | `/api/providers/:id/update` | Forzar actualización de todos los dominios |
-
-### Dominios
-
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| `GET` | `/api/domains` | Listar dominios |
-| `POST` | `/api/domains` | Añadir dominio |
-| `PUT` | `/api/domains/:id` | Actualizar dominio (habilitar/deshabilitar, tags, tipo) |
-| `DELETE` | `/api/domains/:id` | Eliminar dominio |
-| `POST` | `/api/domains/:id/update` | Forzar actualización |
-| `GET` | `/api/domains/:id/propagation` | Verificar propagación DNS vía DoH |
-| `GET` | `/api/domains/:id/ssl` | Comprobar certificado SSL |
-
-### Tokens, Configuración y Backup
-
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| `GET/POST/DELETE` | `/api/api-tokens` | Gestión de tokens de API |
-| `GET/PUT` | `/api/settings` | Configuración del panel |
-| `GET` | `/api/backup` | Exportar configuración |
-| `POST` | `/api/restore` | Importar configuración |
-| `GET` | `/api/ip-history` | Historial de cambios de IP |
-
-## Métricas Prometheus
-
-El endpoint `/metrics` expone métricas en formato texto de Prometheus, sin autenticación. Configuración de ejemplo para Prometheus:
-
-```yaml
-scrape_configs:
-  - job_name: 'ddns'
-    scrape_interval: 60s
-    static_configs:
-      - targets: ['ddns:3000']
-```
-
-## Integración con Home Assistant
-
-Usa tokens de API con la integración REST de Home Assistant:
-
-```yaml
-rest:
-  - resource: http://ddns:3000/api/status
-    headers:
-      Authorization: "Bearer ddns_tu_token"
-    scan_interval: 300
-    sensor:
-      - name: "DDNS IP Pública"
-        value_template: "{{ value_json.current_ipv4 }}"
 ```

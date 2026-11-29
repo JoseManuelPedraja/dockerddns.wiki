@@ -2,44 +2,42 @@
 
 DockerDDNS supports **30 DDNS providers** out of the box, plus a custom URL option for any compatible provider.
 
-> **[Ver en Español](#español)**
-
 ---
 
 ## Provider List
 
 | Provider | Type | Auth Method | Auto-Import |
 |---|---|---|---|
-| ☁️ **Cloudflare** | Full API | API Token | Yes |
-| 🦆 **DuckDNS** | Token API | Token | No |
-| 🚫 **No-IP** | DynDNS2 | Username/Password | No |
-| 🔄 **Dynu** | DynDNS2 | Username/Password | No |
-| 🆓 **FreeDNS** | Token API | Update Token | No |
-| 🔒 **deSEC.io** | REST API | API Token | Yes |
-| 🏢 **GoDaddy** | REST API | API Key + Secret | Yes |
-| 💲 **Namecheap** | DynDNS2 | Dynamic DNS Password | No |
-| 🇪🇺 **OVH** | DynHost | Username/Password | No |
-| 🇪🇸 **DonDNS** | JSON API | Username/API Key | No |
-| 🇩🇪 **Strato** | DynDNS2 | Username/Password | No |
-| 🇩🇪 **INWX** | DynDNS2 | Username/Password | No |
-| 🇨🇭 **Infomaniak** | DynDNS2 | Username/Password | No |
-| 🐷 **Porkbun** | REST API | API Key + Secret | No |
-| 🇩🇪 **Selfhost.de** | DynDNS2 | Username/Password | No |
-| 🔄 **ChangeIP** | DynDNS2 | Username/Password | No |
-| 🌐 **Hurricane Electric** | Query String | Password | No |
-| 🇫🇷 **Gandi** | LiveDNS v5 | Personal Access Token | No |
-| 🟠 **AWS Route 53** | REST API | Access Key + Secret + Hosted Zone | No |
-| 🌊 **DigitalOcean** | REST API | Bearer Token | No |
-| 🇩🇪 **Hetzner** | REST API | API Token | No |
-| 🇩🇪 **Netcup** | JSON-RPC | Customer ID + API Key + Password | No |
-| 🇳🇱 **TransIP** | REST API v6 | Login + Bearer Token | No |
-| 📡 **nsupdate** | RFC 2136 | TSIG Key File | No |
-| ⚡ **PowerDNS** | REST API | X-API-Key | No |
-| 🇫🇷 **Scaleway** | REST API | X-Auth-Token | No |
-| ☁️ **Google Cloud DNS** | REST API | Service Account (JWT/OAuth2) | No |
-| 🔷 **NS1** | REST API | X-NSONE-Key | No |
-| 🌙 **LuaDNS** | REST API | Email + API Key (Basic Auth) | No |
-| 🔧 **Custom URL** | HTTP GET/POST | Configurable | No |
+| **Cloudflare** | Full API | API Token | Yes |
+| **DuckDNS** | Token API | Token | No |
+| **No-IP** | DynDNS2 | Username/Password | No |
+| **Dynu** | DynDNS2 | Username/Password | No |
+| **FreeDNS** | Token API | Update Token | No |
+| **deSEC.io** | REST API | API Token | Yes |
+| **GoDaddy** | REST API | API Key + Secret | Yes |
+| **Namecheap** | DynDNS2 | Dynamic DNS Password | No |
+| **OVH** | DynHost | Username/Password | No |
+| **DonDNS** | JSON API | Username/API Key | No |
+| **Strato** | DynDNS2 | Username/Password | No |
+| **INWX** | DynDNS2 | Username/Password | No |
+| **Infomaniak** | DynDNS2 | Username/Password | No |
+| **Porkbun** | REST API | API Key + Secret | No |
+| **Selfhost.de** | DynDNS2 | Username/Password | No |
+| **ChangeIP** | DynDNS2 | Username/Password | No |
+| **Hurricane Electric** | Query String | Password | No |
+| **Gandi** | LiveDNS v5 | Personal Access Token | No |
+| **AWS Route 53** | REST API | Access Key + Secret + Hosted Zone | No |
+| **DigitalOcean** | REST API | Bearer Token | No |
+| **Hetzner** | REST API | API Token | No |
+| **Netcup** | JSON-RPC | Customer ID + API Key + Password | No |
+| **TransIP** | REST API v6 | Login + Bearer Token | No |
+| **nsupdate** | RFC 2136 | TSIG Key File | No |
+| **PowerDNS** | REST API | X-API-Key | No |
+| **Scaleway** | REST API | X-Auth-Token | No |
+| **Google Cloud DNS** | REST API | Service Account (JWT/OAuth2) | No |
+| **NS1** | REST API | X-NSONE-Key | No |
+| **LuaDNS** | REST API | Email + API Key (Basic Auth) | No |
+| **Custom URL** | HTTP GET/POST | Configurable | No |
 
 ---
 
@@ -132,44 +130,3 @@ For any DDNS provider that supports HTTP-based updates.
 - `Headers` — Optional HTTP headers (JSON format)
 - `Body` — Optional request body (for POST)
 - `Success Pattern` — Regex pattern to match a successful response
-
----
-
-## Español
-
-# Proveedores Soportados
-
-DockerDDNS soporta **30 proveedores DDNS** de serie, más una opción de URL personalizada para cualquier proveedor compatible.
-
-| Proveedor | Tipo | Autenticación | Auto-importar |
-|---|---|---|---|
-| ☁️ **Cloudflare** | API completa | Token API | Sí |
-| 🦆 **DuckDNS** | Token API | Token | No |
-| 🚫 **No-IP** | DynDNS2 | Usuario/Contraseña | No |
-| 🔄 **Dynu** | DynDNS2 | Usuario/Contraseña | No |
-| 🆓 **FreeDNS** | Token API | Token de actualización | No |
-| 🔒 **deSEC.io** | REST API | Token API | Sí |
-| 🏢 **GoDaddy** | REST API | API Key + Secret | Sí |
-| 💲 **Namecheap** | DynDNS2 | Contraseña Dynamic DNS | No |
-| 🇪🇺 **OVH** | DynHost | Usuario/Contraseña | No |
-| 🇪🇸 **DonDNS** | JSON API | Usuario/Clave API | No |
-| 🇩🇪 **Strato** | DynDNS2 | Usuario/Contraseña | No |
-| 🇩🇪 **INWX** | DynDNS2 | Usuario/Contraseña | No |
-| 🇨🇭 **Infomaniak** | DynDNS2 | Usuario/Contraseña | No |
-| 🐷 **Porkbun** | REST API | API Key + Secret | No |
-| 🇩🇪 **Selfhost.de** | DynDNS2 | Usuario/Contraseña | No |
-| 🔄 **ChangeIP** | DynDNS2 | Usuario/Contraseña | No |
-| 🌐 **Hurricane Electric** | Query String | Contraseña | No |
-| 🇫🇷 **Gandi** | LiveDNS v5 | Personal Access Token | No |
-| 🟠 **AWS Route 53** | REST API | Access Key + Secret + Hosted Zone | No |
-| 🌊 **DigitalOcean** | REST API | Bearer Token | No |
-| 🇩🇪 **Hetzner** | REST API | Token API | No |
-| 🇩🇪 **Netcup** | JSON-RPC | Customer ID + API Key + Password | No |
-| 🇳🇱 **TransIP** | REST API v6 | Login + Bearer Token | No |
-| 📡 **nsupdate** | RFC 2136 | TSIG Key File | No |
-| ⚡ **PowerDNS** | REST API | X-API-Key | No |
-| 🇫🇷 **Scaleway** | REST API | X-Auth-Token | No |
-| ☁️ **Google Cloud DNS** | REST API | Cuenta de servicio (JWT/OAuth2) | No |
-| 🔷 **NS1** | REST API | X-NSONE-Key | No |
-| 🌙 **LuaDNS** | REST API | Email + API Key (Basic Auth) | No |
-| 🔧 **Custom URL** | HTTP GET/POST | Configurable | No |

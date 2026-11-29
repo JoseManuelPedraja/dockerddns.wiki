@@ -1,7 +1,5 @@
 # Development
 
-> **[Ver en Español](#español)**
-
 ---
 
 ## Local Setup
@@ -20,20 +18,27 @@ Requires **Node.js 20+**.
 ```
 dockerddns/
 ├── server/
-│   ├── index.js          # Express app entry point
+│   ├── server.js         # Express app entry point
 │   ├── auth.js           # Authentication & session management
+│   ├── config.js         # Environment & Docker Secrets config
+│   ├── database.js       # Knex DB, encryption, migrations
+│   ├── ddns.js           # DDNS update scheduler
+│   ├── metrics.js        # Prometheus metrics
+│   ├── sslcheck.js       # SSL certificate checker
 │   ├── routes/           # API routes
-│   ├── providers/        # DDNS provider implementations
-│   │   ├── base.js       # DDNSProvider base class
-│   │   ├── index.js      # Provider registry & metadata
-│   │   ├── cloudflare.js # One file per provider
-│   │   └── ...
-│   └── services/         # IP detection, scheduler, notifications
+│   └── providers/        # DDNS provider implementations
+│       ├── base.js       # DDNSProvider base class
+│       ├── index.js      # Provider registry & metadata
+│       ├── cloudflare.js # One file per provider
+│       └── ...
 ├── public/
 │   ├── css/app.css       # Styles (dark/light theme)
 │   ├── js/app.js         # Single-page app frontend
-│   ├── js/i18n.js        # Internationalization (8 languages)
+│   ├── status.html       # Public status page
+│   ├── manifest.json     # PWA manifest
+│   ├── sw.js             # Service worker
 │   └── img/              # Logo and provider icons
+├── locales/              # i18n (en, es, fr, de, pt, it, zh, ja)
 ├── Dockerfile            # Multi-stage build (amd64 + arm64)
 ├── docker-compose.yml
 └── package.json
@@ -51,30 +56,6 @@ dockerddns/
 - **Backend**: Express.js (ESM modules)
 - **Frontend**: Vanilla JS single-page app (no framework)
 - **Database**: Knex.js query builder (SQLite/MariaDB/PostgreSQL)
-- **Real-time**: WebSocket for live updates
+- **Real-time**: WebSocket via Socket.IO
 - **Auth**: bcryptjs + express-session + TOTP
 - **Build**: Multi-stage Docker (Node.js 20 Alpine)
-
----
-
-## Español
-
-# Desarrollo
-
-## Configuración Local
-
-```bash
-git clone https://github.com/JoseManuelPedraja/dockerddns.git
-cd dockerddns
-npm install
-DDNS_DATA_DIR=./data npm run dev
-```
-
-Requiere **Node.js 20+**.
-
-## Añadir un Proveedor
-
-1. Crea `server/providers/tuproveedor.js` extendiendo `DDNSProvider`
-2. Implementa `name`, `label`, `fields`, `update()`, `verify()`, y opcionalmente `listDomains()`
-3. Regístralo en `server/providers/index.js` (import + PROVIDERS + PROVIDER_META)
-4. Añade un logo en `public/img/providers/tuproveedor.png`
