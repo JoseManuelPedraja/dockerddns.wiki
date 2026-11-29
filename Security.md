@@ -43,9 +43,22 @@ cap_drop:
   - ALL
 ```
 
+## API Tokens
+
+Create API tokens in **Settings → API Tokens** for headless access (scripts, Home Assistant, monitoring tools). Tokens use the format `ddns_<random>` and are hashed with SHA-256 before storage — the plain token is shown only once at creation.
+
+Usage with Bearer authentication:
+
+```bash
+curl -H "Authorization: Bearer ddns_your_token_here" \
+     http://localhost:3000/api/status
+```
+
+Each token records its last usage timestamp. Revoke any token instantly from the Settings page.
+
 ## Audit Log
 
-All actions are logged: login attempts, provider changes, domain updates, and configuration changes. View the audit log in **Settings → Logs**.
+All actions are logged: login attempts, provider changes, domain updates, token creation/deletion, and configuration changes. View the audit log in **Settings → Logs**.
 
 ---
 
@@ -76,6 +89,15 @@ Todas las credenciales de proveedores (claves API, tokens, contraseñas) se cifr
 - **Helmet CSP**: Headers de Content Security Policy
 - **Rate limiting**: Protección contra fuerza bruta
 
+## Tokens de API
+
+Crea tokens en **Ajustes → API Tokens** para acceso sin interfaz (scripts, Home Assistant, herramientas de monitoreo). Los tokens usan el formato `ddns_<aleatorio>` y se hashean con SHA-256. El token completo solo se muestra una vez al crearlo.
+
+```bash
+curl -H "Authorization: Bearer ddns_tu_token" \
+     http://localhost:3000/api/status
+```
+
 ## Registro de Auditoría
 
-Todas las acciones se registran: intentos de login, cambios en proveedores, actualizaciones de dominios y cambios de configuración.
+Todas las acciones se registran: intentos de login, cambios en proveedores, actualizaciones de dominios, creación/eliminación de tokens y cambios de configuración.

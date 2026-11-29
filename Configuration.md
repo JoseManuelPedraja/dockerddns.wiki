@@ -35,6 +35,33 @@ Set `DDNS_DB_TYPE=mariadb` (or `mysql`) and provide the host, port, user, passwo
 
 Set `DDNS_DB_TYPE=postgres` and provide the connection details. See [Installation](Installation#docker-compose-with-postgresql) for a full compose example.
 
+## Docker Secrets
+
+All environment variables support the `_FILE` suffix pattern for Docker Secrets. Instead of passing the value directly, point to a file containing the secret:
+
+```yaml
+services:
+  ddns:
+    environment:
+      - DDNS_SESSION_SECRET_FILE=/run/secrets/session_secret
+      - DDNS_DB_PASS_FILE=/run/secrets/db_password
+      - DDNS_ENCRYPTION_KEY_FILE=/run/secrets/enc_key
+    secrets:
+      - session_secret
+      - db_password
+      - enc_key
+
+secrets:
+  session_secret:
+    file: ./secrets/session_secret.txt
+  db_password:
+    file: ./secrets/db_password.txt
+  enc_key:
+    file: ./secrets/enc_key.txt
+```
+
+The `_FILE` variant takes precedence over the plain variable when both are set.
+
 ## IP Detection
 
 DockerDDNS detects your public IP using 5 providers with automatic fallback:
@@ -69,6 +96,29 @@ Both IPv4 and IPv6 are detected simultaneously for dual-stack (A+AAAA) configura
 | `DDNS_DB_NAME` | `ddns_panel` | Nombre de la base de datos |
 | `DDNS_ENCRYPTION_KEY` | auto-generado | Clave AES-256 en hex (64 chars) para cifrar credenciales |
 | `DDNS_DETECTION_TIMEOUT` | `8000` | Timeout de detección de IP en milisegundos |
+
+## Docker Secrets
+
+Todas las variables de entorno soportan el patrón de sufijo `_FILE` para Docker Secrets. En lugar de pasar el valor directamente, apunta a un archivo que contenga el secreto:
+
+```yaml
+services:
+  ddns:
+    environment:
+      - DDNS_SESSION_SECRET_FILE=/run/secrets/session_secret
+      - DDNS_DB_PASS_FILE=/run/secrets/db_password
+    secrets:
+      - session_secret
+      - db_password
+
+secrets:
+  session_secret:
+    file: ./secrets/session_secret.txt
+  db_password:
+    file: ./secrets/db_password.txt
+```
+
+La variante `_FILE` tiene prioridad sobre la variable normal cuando ambas están definidas.
 
 ## Detección de IP
 

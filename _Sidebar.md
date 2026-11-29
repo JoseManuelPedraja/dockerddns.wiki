@@ -7,4 +7,6 @@
 - [[Reverse Proxy]]
 - [[Security]]
 - [[Notifications]]
+- [[API & Integrations]]
+- [[Features]]
 - [[Development]]
