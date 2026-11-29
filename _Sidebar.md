@@ -4,7 +4,6 @@
 - [[Providers]]
 - [[Installation]]
 - [[Configuration]]
-- [[Reverse Proxy]]
 - [[Security]]
 - [[Notifications]]
 - [[API & Integrations]]

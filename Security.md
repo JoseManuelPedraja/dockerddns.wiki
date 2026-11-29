@@ -1,6 +1,6 @@
 # Security
 
-> **DockerDDNS is designed for private/internal network use.** Do not expose the panel directly to the public internet without a reverse proxy with HTTPS.
+> **DockerDDNS is designed for private/internal network use only.** Do not expose the panel to the public internet. Access it only from your local network or through a VPN.
 
 ---
 
@@ -78,12 +78,11 @@ scrape_configs:
 
 ## Deployment Recommendations
 
-1. **Always use a reverse proxy** (Nginx, Traefik, Caddy) with TLS termination — see [Reverse Proxy](Reverse-Proxy)
-2. **Bind to localhost or Docker network** — never expose port `3000` directly on a public server (`127.0.0.1:3000` or Docker internal networking)
+1. **Keep it on your local network** — DockerDDNS manages DNS credentials; it should never be reachable from the public internet. Use a VPN if you need remote access
+2. **Bind to localhost or Docker network** — never expose port `3000` on a public interface (`127.0.0.1:3000` or Docker internal networking only)
 3. **Set `DDNS_SESSION_SECRET`** — a random string; without it, all sessions are invalidated on restart
-4. **Set `DDNS_TRUST_PROXY=true`** — required for correct IP detection and secure cookies behind a proxy
-5. **Enable 2FA** — protects against credential stuffing
-6. **Use Docker Secrets** for sensitive values (`DDNS_SESSION_SECRET_FILE`, `DDNS_DB_PASS_FILE`)
+4. **Enable 2FA** — protects against credential stuffing even on a local network
+5. **Use Docker Secrets** for sensitive values (`DDNS_SESSION_SECRET_FILE`, `DDNS_DB_PASS_FILE`)
 
 ## Audit Log
 

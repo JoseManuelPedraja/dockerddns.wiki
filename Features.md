@@ -40,9 +40,9 @@ Assign comma-separated tags to any domain (e.g., `production, web, internal`). T
 
 Add wildcard domains like `*.example.com`. They are displayed with a purple "wildcard" badge and work with any provider that supports wildcard records (e.g., Cloudflare, Route53).
 
-## Public Status Page
+## Status Page
 
-Enable a public (no authentication) status page at `/status` from **Settings → Public Status Page**. It shows all your domains with their current status in a clean, dark-themed layout. Customizable page title.
+Enable a status page at `/status` from **Settings → Public Status Page**. It shows all your domains with their current status in a clean, dark-themed layout. Customizable page title. This page does not require authentication, so it should only be used on internal networks.
 
 ## PWA Support
 

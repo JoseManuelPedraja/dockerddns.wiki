@@ -9,7 +9,6 @@ Welcome to the DockerDDNS documentation — a full-featured web panel for managi
 - **[Supported Providers](Providers)** — All 30 built-in DDNS providers with configuration details
 - **[Installation](Installation)** — Docker Run, Docker Compose, and OpenWrt deployment
 - **[Configuration](Configuration)** — Environment variables, Docker Secrets, and database options
-- **[Reverse Proxy](Reverse-Proxy)** — Nginx, Traefik, Caddy, and Cloudflare Tunnel
 - **[Security](Security)** — Authentication, 2FA, API tokens, encryption, and hardening
 - **[Notifications](Notifications)** — 9 notification channels setup
 - **[API & Integrations](API-&-Integrations)** — REST API, Prometheus metrics, and third-party integration
