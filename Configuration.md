@@ -64,12 +64,16 @@ The `_FILE` variant takes precedence over the plain variable when both are set.
 
 ## IP Detection
 
-DockerDDNS detects your public IP using 5 providers with automatic fallback:
+IP detection is configured globally in **Settings → IP Detection** (the first card on the Settings page). Choose from 5 detection providers:
 
-1. Cloudflare (`cloudflare.com/cdn-cgi/trace`)
+1. Cloudflare (`cloudflare.com/cdn-cgi/trace`) — default
 2. ipify (`api.ipify.org`)
 3. icanhazip (`icanhazip.com`)
 4. ifconfig (`ifconfig.me`)
 5. seeip (`api.seeip.org`)
 
-Both IPv4 and IPv6 are detected simultaneously for dual-stack (A+AAAA) configurations.
+Use the **Test** button to verify the selected provider returns a valid IP before saving. The setting applies globally to all DDNS updates and dashboard IP display.
+
+Both IPv4 and IPv6 are detected simultaneously for dual-stack (A+AAAA) configurations. Providers that share a single URL for IPv4 and IPv6 (ifconfig, seeip) are forced to resolve via the correct address family using dedicated HTTPS agents, and all results are validated to prevent cross-family contamination.
+
+If detection fails, the system automatically tries the remaining providers in order.

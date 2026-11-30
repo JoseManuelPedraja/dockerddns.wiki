@@ -84,6 +84,22 @@ scrape_configs:
 4. **Enable 2FA** — protects against credential stuffing even on a local network
 5. **Use Docker Secrets** for sensitive values (`DDNS_SESSION_SECRET_FILE`, `DDNS_DB_PASS_FILE`)
 
+## XSS Protection
+
+All user-provided data (domain names, provider names, tags, IPs, error messages, log entries) is escaped before rendering in the web interface. The `esc()` function sanitizes every dynamic value inserted into HTML via template literals, preventing stored and reflected XSS attacks.
+
+## Settings Whitelist
+
+The `PUT /api/settings` endpoint only accepts keys from a predefined whitelist (`status_page_enabled`, `status_page_title`, `ip_provider`). Any key not in the whitelist is silently ignored, preventing attackers from injecting arbitrary settings. Values are also truncated to 500 characters.
+
+## Prometheus Label Escaping
+
+Domain names used as Prometheus metric labels are escaped (backslashes, double quotes, newlines) to prevent metric injection attacks via crafted domain names.
+
+## Gotify Notification Security
+
+The Gotify integration sends the application token via the `X-Gotify-Key` HTTP header instead of as a URL query parameter, preventing token exposure in server access logs and proxy logs.
+
 ## Audit Log
 
 All actions are logged: login attempts, provider changes, domain updates, token creation/deletion, and configuration changes. View the audit log in **Settings → Logs**.

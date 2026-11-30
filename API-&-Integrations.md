@@ -36,7 +36,7 @@ All endpoints require authentication — either a session cookie (web UI) or a B
 | `PUT` | `/api/domains/:id` | Update a domain (enable/disable, tags, record type) |
 | `DELETE` | `/api/domains/:id` | Delete a domain |
 | `POST` | `/api/domains/:id/update` | Force update a single domain |
-| `GET` | `/api/domains/:id/propagation` | Get domain info for DNS propagation check |
+| `GET` | `/api/domains/:id/check-propagation` | DNS propagation check via server-side DoH |
 | `GET` | `/api/domains/:id/ssl` | Check SSL certificate expiry |
 
 ### Notifications, Settings & Tokens
@@ -55,6 +55,8 @@ All endpoints require authentication — either a session cookie (web UI) or a B
 | `POST` | `/api/restore` | Import configuration from JSON |
 | `GET` | `/api/ip-history` | IP change history (optional `?days=30&domain_id=`) |
 | `GET` | `/api/audit-log` | Audit log entries |
+| `GET` | `/api/ip/detect/:family` | Detect current IP (`v4` or `v6`), optional `?provider=` |
+| `GET` | `/api/ip/providers` | List available IP detection providers |
 
 ## Prometheus Metrics
 
